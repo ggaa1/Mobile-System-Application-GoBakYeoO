@@ -1,0 +1,3 @@
+sherpa-onnx==1.12.40   # 2.x는 한국어 TTS(vits-mimic3-ko) 프런트엔드가 깨짐
+numpy
+smbus2

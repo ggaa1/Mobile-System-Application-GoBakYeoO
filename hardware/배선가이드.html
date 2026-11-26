@@ -1,0 +1,492 @@
+<title>분리수거 도우미 배선도</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* 레이아웃: 준비 → 연결 묶음 5개 → 함 조립 → 동작 확인. 묶음마다 [그림][연결표][순서][확인|주의] 같은 틀 반복 */
+:root{
+  --bg:#f5f6f3; --panel:#ffffff; --fg:#1b211e; --muted:#5b6660; --line:#d6dcd7;
+  --accent:#0f7a5a; --pcb:#1f6b4f; --pcb-fg:#ecf7f1; --pin:#0d3b2b;
+  --c33:#e07a1f; --c5:#d63a3a; --cg:#2a2e2c; --csda:#2f6fd6; --cscl:#23a058; --cpwm:#d9a400; --cbat:#9b3ccf;
+  --warn-bg:#fff2dc; --warn-fg:#6e4300; --ok-bg:#e5f3eb; --ok-fg:#14513a;
+  --f-body:"IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131816; --panel:#1b221f; --fg:#e6ece8; --muted:#9ba9a1; --line:#34413b;
+  --accent:#55c99d; --pcb:#1d5c45; --cg:#cfd6d2; --warn-bg:#3a2b12; --warn-fg:#f2cf8c; --ok-bg:#183327; --ok-fg:#a6e3c7; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131816; --panel:#1b221f; --fg:#e6ece8; --muted:#9ba9a1; --line:#34413b;
+  --accent:#55c99d; --pcb:#1d5c45; --cg:#cfd6d2; --warn-bg:#3a2b12; --warn-fg:#f2cf8c; --ok-bg:#183327; --ok-fg:#a6e3c7; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 80px}
+main{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:64px}
+h1{font-size:28px;line-height:1.35;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--muted);margin:0;max-width:60ch}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+.head{display:flex;gap:14px;align-items:center;border-bottom:2px solid var(--line);padding-bottom:12px}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--panel);
+  font-family:var(--f-mono);font-weight:600;font-size:18px;display:grid;place-items:center}
+.num.g{background:var(--muted)}
+h2{font-size:23px;margin:0;line-height:1.3}
+h3{font-size:17px;margin:4px 0 0}
+.sub{color:var(--muted);margin:2px 0 0;font-size:15px}
+p{margin:0;max-width:64ch}
+.why{color:var(--muted);font-size:15.5px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:560px}
+.tbl{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+td.nw{white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.arrow{color:var(--muted);padding-inline:2px;width:24px}
+.k{font-family:var(--f-mono);font-weight:600}
+.sw{display:inline-block;width:26px;height:8px;border-radius:4px;margin-right:10px;vertical-align:middle}
+ol.do{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}
+ol.do li{counter-increment:s;position:relative;padding-left:40px;max-width:72ch}
+ol.do li::before{content:counter(s);position:absolute;left:0;top:1px;font-family:var(--f-mono);font-weight:600;font-size:14px;width:26px;height:26px;border-radius:50%;
+  border:1.5px solid var(--accent);color:var(--accent);display:grid;place-items:center}
+.sw.f33{background:var(--c33)}.sw.f5{background:var(--c5)}.sw.fg{background:var(--cg)}.sw.fsda{background:var(--csda)}.sw.fscl{background:var(--cscl)}.sw.fpwm{background:var(--cpwm)}.sw.fbat{background:var(--cbat)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:700px){.pair{grid-template-columns:1fr}}
+.box{border-radius:10px;padding:14px 16px;font-size:15.5px}
+.box h4{margin:0 0 6px;font-size:14px;letter-spacing:.04em}
+.box ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.ok{background:var(--ok-bg);color:var(--ok-fg)}
+.warn{background:var(--warn-bg);color:var(--warn-fg)}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:20px}
+.toc a{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--fg);text-decoration:none;font-size:15px;line-height:1.35}
+.toc a:hover,.toc a:focus-visible{border-color:var(--accent);outline:none}
+.toc .num{width:28px;height:28px;font-size:14px}
+code{font-family:var(--f-mono);font-size:14px;background:color-mix(in srgb,var(--panel) 60%,var(--line));padding:2px 6px;border-radius:5px}
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.6;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0;overflow-x:auto}
+pre .c{color:var(--muted)}
+.T{fill:var(--fg);font-family:var(--f-body);font-size:17px;font-weight:500}
+.L{fill:var(--fg);font-family:var(--f-mono);font-size:16px;font-weight:600}
+.S{fill:var(--muted);font-family:var(--f-body);font-size:14px}
+.P{fill:var(--pcb-fg);font-family:var(--f-mono);font-size:15px;font-weight:600}
+.PT{fill:var(--pcb-fg);font-family:var(--f-body);font-size:18px;font-weight:700}
+.pcb{fill:var(--pcb)} .hdr{fill:var(--pin)}
+.bx{fill:var(--panel);stroke:var(--fg);stroke-width:1.6}
+.w{fill:none;stroke-width:5;stroke-linecap:round}
+.s33{stroke:var(--c33)} .s5{stroke:var(--c5)} .sg{stroke:var(--cg)} .ssda{stroke:var(--csda)} .sscl{stroke:var(--cscl)} .spwm{stroke:var(--cpwm)} .sbat{stroke:var(--cbat)}
+.f33{fill:var(--c33)} .f5{fill:var(--c5)} .fg{fill:var(--cg)} .fsda{fill:var(--csda)} .fscl{fill:var(--cscl)} .fpwm{fill:var(--cpwm)} .fbat{fill:var(--cbat)}
+.pin{fill:#c9a227} .off{fill:var(--line)}
+</style>
+
+<main>
+<header>
+  <h1>분리수거 도우미 배선도</h1>
+  <p class="lead">Orange Pi가 말을 알아듣고, PCA9685 보드가 다섯 칸의 뚜껑(서보)과 위치 소리(부저)를 움직입니다. 연결은 다섯 묶음이고, 묶음마다 <b>그림 → 연결표 → 하는 순서 → 확인·주의</b> 순서로 적었습니다.</p>
+  <nav class="toc" aria-label="목차">
+    <a href="#s0"><span class="num g">0</span>준비: 핀·빵판 읽는 법</a>
+    <a href="#s1"><span class="num">1</span>보드 → PCA9685</a>
+    <a href="#s2"><span class="num">2</span>건전지 → 서보 전원</a>
+    <a href="#s3"><span class="num">3</span>보드 → 빵판 → 부저</a>
+    <a href="#s4"><span class="num">4</span>서보·부저 채널</a>
+    <a href="#s5"><span class="num">5</span>쿨링팬</a>
+    <a href="#s6"><span class="num g">6</span>함에 설치</a>
+    <a href="#s7"><span class="num g">7</span>동작 확인·문제 해결</a>
+  </nav>
+</header>
+
+<!-- 전체 -->
+<section>
+  <div class="head"><div><h2>전체 그림</h2><p class="sub">원 안 숫자 = 아래 연결 묶음 번호</p></div></div>
+  <div class="fig">
+  <svg viewBox="0 0 760 360" role="img" aria-label="전체 블록도">
+    <rect x="20" y="130" width="190" height="100" rx="10" class="pcb"/><text x="40" y="172" class="PT">Orange Pi</text><text x="40" y="200" class="P">40핀 헤더</text>
+    <rect x="300" y="130" width="190" height="100" rx="10" class="pcb"/><text x="320" y="172" class="PT">PCA9685</text><text x="320" y="200" class="P">서보 드라이버</text>
+    <rect x="580" y="40" width="160" height="80" rx="10" class="bx"/><text x="600" y="76" class="T">서보 5개</text><text x="600" y="102" class="S">칸 뚜껑</text>
+    <rect x="580" y="240" width="160" height="80" rx="10" class="bx"/><text x="600" y="276" class="T">부저 5개</text><text x="600" y="302" class="S">칸 위치 소리</text>
+    <rect x="300" y="20" width="190" height="64" rx="10" class="bx"/><text x="320" y="50" class="T">건전지 6V</text><text x="320" y="72" class="S">+ 커패시터</text>
+    <rect x="300" y="276" width="190" height="64" rx="10" class="bx"/><text x="320" y="306" class="T">빵판</text><text x="320" y="328" class="S">부저 5V·GND 나누기</text>
+    <rect x="20" y="20" width="190" height="64" rx="10" class="bx"/><text x="40" y="50" class="T">쿨링팬</text><text x="40" y="72" class="S">칩 냉각</text>
+    <path d="M210 180 H300" class="w ssda"/><path d="M395 84 V130" class="w sbat"/>
+    <path d="M490 165 C540 165 540 80 580 80" class="w spwm"/><path d="M490 200 C540 200 540 280 580 280" class="w spwm"/>
+    <path d="M115 230 V308 H300" class="w s5"/><path d="M490 308 H580" class="w s5"/><path d="M115 130 V84" class="w s5"/>
+    <g font-family="IBM Plex Mono, monospace" font-weight="600" font-size="16">
+      <circle cx="255" cy="180" r="16" fill="var(--accent)"/><text x="255" y="186" text-anchor="middle" fill="var(--panel)">1</text>
+      <circle cx="395" cy="107" r="16" fill="var(--accent)"/><text x="395" y="113" text-anchor="middle" fill="var(--panel)">2</text>
+      <circle cx="200" cy="308" r="16" fill="var(--accent)"/><text x="200" y="314" text-anchor="middle" fill="var(--panel)">3</text>
+      <circle cx="540" cy="122" r="16" fill="var(--accent)"/><text x="540" y="128" text-anchor="middle" fill="var(--panel)">4</text>
+      <circle cx="540" cy="240" r="16" fill="var(--accent)"/><text x="540" y="246" text-anchor="middle" fill="var(--panel)">4</text>
+      <circle cx="115" cy="107" r="16" fill="var(--accent)"/><text x="115" y="113" text-anchor="middle" fill="var(--panel)">5</text>
+    </g>
+  </svg>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>선 색</th><th>뜻</th><th>어디서 나오나</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><span class="sw f33"></span>주황</td><td>3.3V</td><td>보드 1번 핀 (PCA9685 칩 전원)</td></tr>
+      <tr><td class="nw"><span class="sw f5"></span>빨강</td><td>5V</td><td>보드 2·4번 핀 (부저, 쿨링팬)</td></tr>
+      <tr><td class="nw"><span class="sw fbat"></span>보라</td><td>6V 서보 전원</td><td>건전지 (서보만)</td></tr>
+      <tr><td class="nw"><span class="sw fg"></span>검정</td><td>GND (−)</td><td>보드 6·9·14번, 건전지 − · <b>전부 이어져야 함</b></td></tr>
+      <tr><td class="nw"><span class="sw fsda"></span>파랑 / <span class="sw fscl"></span>초록</td><td>SDA / SCL</td><td>보드 3·5번 핀 (I2C 통신)</td></tr>
+      <tr><td class="nw"><span class="sw fpwm"></span>노랑</td><td>PWM 신호</td><td>PCA9685 채널 → 서보·부저</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 0 준비 -->
+<section id="s0">
+  <div class="head"><span class="num g">0</span><div><h2>준비: 핀 번호와 빵판 읽는 법</h2><p class="sub">연결 전에 이 두 가지만 알면 됩니다</p></div></div>
+
+  <h3>보드 40핀 번호 찾기</h3>
+  <p class="why">보드 가장자리에 있는 금속 핀 두 줄(20개 × 2)이 40핀입니다. 빵판과는 다른 것이에요. 납땜 자리가 <b>네모난 핀이 1번</b>이고, 그 옆이 2번입니다. 1·3·5…가 한 줄, 2·4·6…이 다른 줄입니다.</p>
+  <div class="fig">
+  <svg viewBox="0 0 700 220" role="img" aria-label="40핀 번호">
+    <rect x="20" y="50" width="660" height="110" rx="10" class="pcb"/>
+    <g id="hdr"></g>
+    <text x="30" y="36" class="S">짝수 줄 (2, 4, 6 … 40)</text>
+    <text x="30" y="190" class="S">홀수 줄 (1, 3, 5 … 39) · 왼쪽 끝 네모가 1번</text>
+  </svg>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>핀</th><th>신호</th><th>묶음</th><th>연결할 곳</th></tr></thead>
+    <tbody>
+      <tr><td class="k">1</td><td class="nw"><span class="sw f33"></span>3.3V</td><td>1</td><td>PCA9685 VCC</td></tr>
+      <tr><td class="k">2</td><td class="nw"><span class="sw f5"></span>5V</td><td>3</td><td>빵판 + 줄 (부저)</td></tr>
+      <tr><td class="k">3</td><td class="nw"><span class="sw fsda"></span>SDA</td><td>1</td><td>PCA9685 SDA</td></tr>
+      <tr><td class="k">4</td><td class="nw"><span class="sw f5"></span>5V</td><td>5</td><td>쿨링팬 빨강</td></tr>
+      <tr><td class="k">5</td><td class="nw"><span class="sw fscl"></span>SCL</td><td>1</td><td>PCA9685 SCL</td></tr>
+      <tr><td class="k">6</td><td class="nw"><span class="sw fg"></span>GND</td><td>1</td><td>PCA9685 GND</td></tr>
+      <tr><td class="k">9</td><td class="nw"><span class="sw fg"></span>GND</td><td>3</td><td>빵판 − 줄 (부저)</td></tr>
+      <tr><td class="k">14</td><td class="nw"><span class="sw fg"></span>GND</td><td>5</td><td>쿨링팬 검정</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>빵판 구멍이 어떻게 이어져 있나</h3>
+  <p class="why">빵판 위·아래 가장자리의 긴 줄(빨강 +, 파랑 −)은 <b>가로로 쭉</b> 이어져 있고, 가운데 구멍은 <b>세로 5개씩</b> 한 묶음으로 이어져 있습니다. 가운데 홈을 넘어가면 끊깁니다.</p>
+  <div class="fig">
+  <svg viewBox="0 0 700 260" role="img" aria-label="빵판 내부 연결">
+    <rect x="20" y="20" width="660" height="220" rx="10" class="bx"/>
+    <line x1="50" y1="44" x2="650" y2="44" stroke="var(--c5)" stroke-width="3"/><text x="656" y="49" class="L">+</text>
+    <line x1="50" y1="62" x2="650" y2="62" stroke="var(--csda)" stroke-width="3"/><text x="656" y="67" class="L">−</text>
+    <g id="bb"></g>
+    <rect x="40" y="148" width="620" height="10" rx="3" fill="var(--line)"/>
+    <text x="300" y="175" class="S" opacity="0">.</text>
+    <line x1="50" y1="200" x2="650" y2="200" stroke="var(--c5)" stroke-width="3"/>
+    <line x1="50" y1="218" x2="650" y2="218" stroke="var(--csda)" stroke-width="3"/>
+    <rect x="98" y="76" width="22" height="70" rx="5" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+    <text x="96" y="182" class="S">↑ 세로 5칸 = 한 덩어리</text>
+    <text x="330" y="182" class="S">위아래 긴 줄 = 가로로 전부 연결</text>
+  </svg>
+  </div>
+</section>
+
+<!-- 1 -->
+<section id="s1">
+  <div class="head"><span class="num">1</span><div><h2>보드 → PCA9685</h2><p class="sub">F/F 점퍼선 4가닥 · I2C 통신과 칩 전원</p></div></div>
+  <p class="why">보드는 PCA9685에게 "몇 번 채널을 얼마나 움직여라"를 SDA·SCL 두 가닥으로 보냅니다. PCA9685 칩 자체의 전원(3.3V)도 여기서 받습니다.</p>
+  <div class="fig">
+  <svg viewBox="0 0 700 300" role="img" aria-label="보드와 PCA9685 연결">
+    <rect x="20" y="40" width="190" height="230" rx="10" class="pcb"/><text x="40" y="78" class="PT">Orange Pi</text>
+    <rect x="150" y="95" width="44" height="160" rx="4" class="hdr"/>
+    <rect x="490" y="40" width="190" height="230" rx="10" class="pcb"/><text x="560" y="78" class="PT">PCA9685</text>
+    <rect x="506" y="95" width="44" height="160" rx="4" class="hdr"/>
+    <circle cx="172" cy="120" r="8" class="pin"/><path d="M172 120 H528" class="w s33"/><circle cx="528" cy="120" r="8" class="pin"/>
+    <text x="40" y="126" class="P">1번 3.3V</text><text x="566" y="126" class="P">VCC</text>
+    <circle cx="172" cy="160" r="8" class="pin"/><path d="M172 160 H528" class="w ssda"/><circle cx="528" cy="160" r="8" class="pin"/>
+    <text x="40" y="166" class="P">3번 SDA</text><text x="566" y="166" class="P">SDA</text>
+    <circle cx="172" cy="200" r="8" class="pin"/><path d="M172 200 H528" class="w sscl"/><circle cx="528" cy="200" r="8" class="pin"/>
+    <text x="40" y="206" class="P">5번 SCL</text><text x="566" y="206" class="P">SCL</text>
+    <circle cx="172" cy="240" r="8" class="pin"/><path d="M172 240 H528" class="w sg"/><circle cx="528" cy="240" r="8" class="pin"/>
+    <text x="40" y="246" class="P">6번 GND</text><text x="566" y="246" class="P">GND</text>
+    <text x="250" y="292" class="S">PCA9685 왼쪽 6핀 중 OE, V+ 는 비워 둡니다</text>
+  </svg>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>보드 40핀</th><th></th><th>PCA9685 왼쪽 핀</th><th>하는 일</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><span class="sw f33"></span><span class="k">1번</span> 3.3V</td><td class="arrow">→</td><td class="k">VCC</td><td>PCA9685 칩 전원</td></tr>
+      <tr><td class="nw"><span class="sw fsda"></span><span class="k">3번</span> SDA</td><td class="arrow">→</td><td class="k">SDA</td><td>데이터</td></tr>
+      <tr><td class="nw"><span class="sw fscl"></span><span class="k">5번</span> SCL</td><td class="arrow">→</td><td class="k">SCL</td><td>통신 박자(클럭)</td></tr>
+      <tr><td class="nw"><span class="sw fg"></span><span class="k">6번</span> GND</td><td class="arrow">→</td><td class="k">GND</td><td>기준 전압 (공통 GND)</td></tr>
+    </tbody>
+  </table></div>
+  <ol class="do">
+    <li>보드를 끕니다 (<code>sudo poweroff</code> 후 전원선 분리).</li>
+    <li>PCA9685 왼쪽 핀에 인쇄된 글자(GND·OE·SCL·SDA·VCC·V+)를 확인합니다.</li>
+    <li>F/F 점퍼선 4가닥을 표대로 꽂습니다. 한 가닥씩 꽂고 바로 반대쪽까지 꽂으면 헷갈리지 않습니다.</li>
+    <li>보드를 켜고 I2C 인식을 확인합니다 (7번 항목의 명령).</li>
+  </ol>
+  <div class="pair">
+    <div class="box ok"><h4>확인</h4><ul><li>PCA9685의 작은 LED가 켜짐</li><li><code>i2cdetect</code> 결과에 <code>40</code>이 보임</li></ul></div>
+    <div class="box warn"><h4>주의</h4><ul><li>VCC는 <b>1번(3.3V)</b>. 5V에 꽂으면 보드 핀이 상할 수 있음</li><li>SDA·SCL이 서로 바뀌면 인식이 안 됨</li></ul></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <div class="head"><span class="num">2</span><div><h2>건전지 + 커패시터 → PCA9685 나사 단자</h2><p class="sub">서보 전용 6V 전원 · 빵판 없이 나사 단자 하나로 끝</p></div></div>
+  <p class="why">서보 5개가 움직이면 전류가 크게 흐릅니다. 보드 5V에서 끌어 쓰면 보드가 재부팅될 수 있어서 건전지로 따로 줍니다. 커패시터는 선 중간에 끼우는 게 아니라 <b>+와 − 사이에 다리를 걸쳐</b> 두는 부품이고, 서보가 움직이는 순간 전압이 뚝 떨어지는 것을 막아 줍니다.</p>
+  <div class="fig">
+  <svg viewBox="0 0 700 370" role="img" aria-label="나사 단자에 건전지와 커패시터 연결">
+    <!-- 커패시터 확대 -->
+    <rect x="16" y="16" width="200" height="338" rx="10" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+    <text x="32" y="44" class="T">커패시터 다리 구분</text>
+    <rect x="70" y="66" width="72" height="116" rx="12" fill="#1b3a8a"/>
+    <rect x="122" y="66" width="20" height="116" fill="#e6e6e6"/>
+    <text x="132" y="104" text-anchor="middle" font-size="18" font-weight="700" fill="#1b3a8a">−</text>
+    <text x="132" y="130" text-anchor="middle" font-size="18" font-weight="700" fill="#1b3a8a">−</text>
+    <text x="132" y="156" text-anchor="middle" font-size="18" font-weight="700" fill="#1b3a8a">−</text>
+    <path d="M88 182 V300" stroke="#9aa3a8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M128 182 V250" stroke="#9aa3a8" stroke-width="4" stroke-linecap="round"/>
+    <text x="40" y="326" class="L">+ 긴 다리</text>
+    <text x="136" y="272" class="L">−</text><text x="136" y="292" class="S">짧은 다리</text><text x="136" y="310" class="S">(흰 띠 쪽)</text>
+
+    <!-- PCA9685 + 나사 단자 -->
+    <rect x="300" y="226" width="384" height="128" rx="10" class="pcb"/>
+    <rect x="390" y="168" width="220" height="80" rx="6" fill="#2a7fc9"/>
+    <circle cx="445" cy="190" r="13" fill="#d9dee2"/><path d="M436 190 H454" stroke="#6b7378" stroke-width="3"/>
+    <circle cx="555" cy="190" r="13" fill="#d9dee2"/><path d="M546 190 H564" stroke="#6b7378" stroke-width="3"/>
+    <rect x="423" y="214" width="44" height="24" rx="3" fill="#0d2a44"/>
+    <rect x="533" y="214" width="44" height="24" rx="3" fill="#0d2a44"/>
+    <text x="445" y="270" text-anchor="middle" class="P">V+</text>
+    <text x="555" y="270" text-anchor="middle" class="P">GND</text>
+    <text x="320" y="306" class="P">V+ 구멍  = 빨간 선 + 긴 다리</text>
+    <text x="320" y="332" class="P">GND 구멍 = 검은 선 + 짧은 다리</text>
+    <text x="620" y="215" class="S">← 나사</text>
+
+    <!-- 커패시터 서 있음 -->
+    <rect x="466" y="36" width="68" height="78" rx="11" fill="#1b3a8a"/>
+    <rect x="516" y="36" width="18" height="78" fill="#e6e6e6"/>
+    <path d="M482 114 L448 222" stroke="#9aa3a8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M524 114 L552 222" stroke="#9aa3a8" stroke-width="4" stroke-linecap="round"/>
+    <text x="410" y="60" class="S" text-anchor="end">커패시터</text>
+
+    <!-- 건전지 선 -->
+    <path d="M250 140 C330 140 400 160 440 222" fill="none" stroke="#d63a3a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M690 140 C620 140 590 160 562 222" fill="none" stroke="var(--cg)" stroke-width="6" stroke-linecap="round"/>
+    <text x="250" y="126" class="T">홀더 빨간 선 (+)</text>
+    <text x="690" y="126" class="T" text-anchor="end">홀더 검은 선 (−)</text>
+  </svg>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>나사 단자 구멍</th><th></th><th>함께 넣을 것 (2개)</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><span class="k">V+</span></td><td class="arrow">←</td><td>건전지 <b>빨간 선</b> + 커패시터 <b>긴 다리</b></td></tr>
+      <tr><td class="nw"><span class="k">GND</span></td><td class="arrow">←</td><td>건전지 <b>검은 선</b> + 커패시터 <b>짧은 다리</b> (흰 띠 쪽)</td></tr>
+    </tbody>
+  </table></div>
+  <ol class="do">
+    <li>홀더 스위치를 <b>OFF</b>로 두고 건전지 4개를 넣습니다.</li>
+    <li>작은 일자 드라이버로 나사 단자의 나사 두 개를 왼쪽으로 돌려 구멍을 벌립니다.</li>
+    <li>커패시터 다리를 확인합니다. 긴 다리 = +, 흰 띠 쪽 짧은 다리 = −.</li>
+    <li><b>V+ 구멍</b>에 빨간 선과 긴 다리를 함께 넣고 나사를 조입니다.</li>
+    <li><b>GND 구멍</b>에 검은 선과 짧은 다리를 함께 넣고 나사를 조입니다.</li>
+    <li>선과 다리를 하나씩 살짝 당겨 빠지지 않는지 확인합니다. 커패시터 두 다리가 서로 닿지 않게 벌려 둡니다.</li>
+    <li>서보를 꽂기 전까지 스위치는 계속 OFF.</li>
+  </ol>
+  <div class="pair">
+    <div class="box ok"><h4>확인</h4><ul><li>커패시터가 나사 단자 위에 서 있는 모양</li><li>한 구멍에 선 1개 + 다리 1개, 총 2개씩</li><li>당겨도 안 빠짐</li></ul></div>
+    <div class="box warn"><h4>주의</h4><ul><li>긴 다리를 GND에 넣으면 커패시터가 부풀거나 터질 수 있음</li><li>두 다리를 같은 구멍에 넣으면 효과 없음</li><li>선 끝 구리가 풀려 있으면 꼬아서 넣기</li></ul></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <div class="head"><span class="num">3</span><div><h2>보드 → 빵판 → 부저 전원</h2><p class="sub">보드 5V를 부저 5개에 나눠 주기</p></div></div>
+  <p class="why">부저는 5V 부품이라 보드 5V를 씁니다. 부저가 5개라 보드 핀 하나로는 모자라서, 빵판의 긴 줄로 5갈래로 나눕니다.</p>
+  <div class="fig">
+  <svg viewBox="0 0 700 290" role="img" aria-label="빵판으로 부저 전원 나누기">
+    <rect x="20" y="70" width="150" height="120" rx="10" class="pcb"/><text x="40" y="108" class="PT">Orange Pi</text>
+    <text x="40" y="142" class="P">2번 5V</text><text x="40" y="172" class="P">9번 GND</text>
+    <rect x="220" y="50" width="460" height="230" rx="10" class="bx"/>
+    <text x="236" y="80" class="S">빵판 위쪽 긴 줄</text>
+    <line x1="236" y1="100" x2="664" y2="100" stroke="var(--c5)" stroke-width="4"/><text x="650" y="90" class="L">+</text>
+    <line x1="236" y1="124" x2="664" y2="124" stroke="var(--csda)" stroke-width="4"/><text x="650" y="146" class="L">−</text>
+    <path d="M170 136 H200 V100 H240" class="w s5"/><path d="M170 166 H210 V124 H240" class="w sg"/>
+    <g id="bz"></g>
+  </svg>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>여기서</th><th></th><th>여기로</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><span class="sw f5"></span>보드 <span class="k">2번</span> 5V</td><td class="arrow">→</td><td>빵판 위 + 줄 → 부저 5개의 <span class="k">VCC</span></td></tr>
+      <tr><td class="nw"><span class="sw fg"></span>보드 <span class="k">9번</span> GND</td><td class="arrow">→</td><td>빵판 위 − 줄 → 부저 5개의 <span class="k">GND</span></td></tr>
+      <tr><td class="nw"><span class="sw fpwm"></span>부저 <span class="k">S</span></td><td class="arrow">→</td><td>PCA9685 채널 PWM 핀 (묶음 4)</td></tr>
+    </tbody>
+  </table></div>
+  <ol class="do">
+    <li>M/F 점퍼선으로 보드 2번 → 빵판 위 + 줄, 보드 9번 → 빵판 위 − 줄.</li>
+    <li>부저 모듈 핀 이름(VCC·GND·S)을 확인합니다.</li>
+    <li>부저마다 M/F 점퍼선 3가닥: VCC → + 줄, GND → − 줄, S는 묶음 4에서 채널에 꽂을 때까지 비워 둡니다.</li>
+    <li>함에 붙일 거면 선을 길게 빼 둡니다 (칸까지 거리 + 여유 10cm).</li>
+  </ol>
+  <div class="pair">
+    <div class="box ok"><h4>확인</h4><ul><li>부저 S가 아직 안 꽂혀 있으면 소리가 안 나는 게 정상</li></ul></div>
+    <div class="box warn"><h4>주의</h4><ul><li>부저 VCC를 PCA9685 채널 V+(6V)에 꽂지 않기</li><li>빵판 + 줄(5V)에 건전지 빨간 선을 꽂지 않기 (건전지는 나사 단자로만)</li></ul></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <div class="head"><span class="num">4</span><div><h2>서보·부저를 PCA9685 채널에</h2><p class="sub">채널마다 핀 3개: 위 PWM · 가운데 V+ · 아래 GND</p></div></div>
+  <p class="why">PCA9685 오른쪽의 3핀 16줄이 채널 0~15입니다. 서보는 커넥터째로 꽂아서 신호와 6V 전원을 같이 받고, 부저는 신호(S) 한 가닥만 꽂습니다.</p>
+  <div class="fig">
+  <svg viewBox="0 0 700 330" role="img" aria-label="채널 꽂는 법">
+    <text x="20" y="34" class="T">서보: 커넥터 3핀을 그대로 꽂기</text>
+    <rect x="20" y="52" width="120" height="96" rx="8" class="pcb"/>
+    <rect x="44" y="66" width="20" height="20" rx="3" class="fpwm"/><rect x="44" y="92" width="20" height="20" rx="3" class="fbat"/><rect x="44" y="118" width="20" height="20" rx="3" class="fg"/>
+    <text x="74" y="82" class="P">PWM</text><text x="74" y="108" class="P">V+</text><text x="74" y="134" class="P">GND</text>
+    <path d="M140 76 H260" class="w" stroke="#e08a20"/><path d="M140 102 H260" class="w" stroke="#d63a3a"/><path d="M140 128 H260" class="w" stroke="#7a5230"/>
+    <rect x="260" y="64" width="80" height="76" rx="8" fill="#2d5fa8"/><text x="276" y="108" class="P">SG90</text>
+    <text x="360" y="82" class="S">주황 = 신호 → PWM</text><text x="360" y="108" class="S">빨강 = + → V+</text><text x="360" y="134" class="S">갈색 = − → GND</text>
+    <text x="20" y="200" class="T">부저: S선 하나만 PWM 핀에</text>
+    <rect x="20" y="218" width="120" height="96" rx="8" class="pcb"/>
+    <rect x="44" y="232" width="20" height="20" rx="3" class="fpwm"/><rect x="44" y="258" width="20" height="20" rx="3" class="off"/><rect x="44" y="284" width="20" height="20" rx="3" class="off"/>
+    <text x="74" y="248" class="P">PWM</text><text x="74" y="274" class="P">비움</text><text x="74" y="300" class="P">비움</text>
+    <path d="M140 242 H260" class="w spwm"/>
+    <rect x="260" y="226" width="80" height="80" rx="8" fill="#222"/><circle cx="300" cy="266" r="22" fill="#444"/>
+    <text x="360" y="248" class="S">S → PWM 핀</text><text x="360" y="274" class="S">VCC · GND → 빵판 (묶음 3)</text>
+  </svg>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>칸</th><th>서보 채널</th><th>부저 채널</th><th>코드 이름</th></tr></thead>
+    <tbody>
+      <tr><td>플라스틱</td><td class="k">CH0</td><td class="k">CH5</td><td><code>plastic</code></td></tr>
+      <tr><td>캔</td><td class="k">CH1</td><td class="k">CH6</td><td><code>can</code></td></tr>
+      <tr><td>유리</td><td class="k">CH2</td><td class="k">CH7</td><td><code>glass</code></td></tr>
+      <tr><td>종이</td><td class="k">CH3</td><td class="k">CH8</td><td><code>paper</code></td></tr>
+      <tr><td>비닐</td><td class="k">CH4</td><td class="k">CH9</td><td><code>vinyl</code></td></tr>
+    </tbody>
+  </table></div>
+  <ol class="do">
+    <li>건전지 스위치가 OFF인지 확인합니다.</li>
+    <li>서보 커넥터를 갈색이 GND(아래), 주황이 PWM(위)이 되게 CH0~4에 꽂습니다.</li>
+    <li>부저 S선을 CH5~9의 <b>맨 위 PWM 핀</b>에만 꽂습니다.</li>
+    <li>처음에는 서보 1개(CH2)와 부저 1개(CH7)만 꽂고 테스트한 뒤 나머지를 꽂습니다.</li>
+  </ol>
+  <div class="pair">
+    <div class="box ok"><h4>확인</h4><ul><li><code>hw_test.py glass</code> → 부저 3번, 뚜껑 95° 열림, 5초 뒤 닫힘</li></ul></div>
+    <div class="box warn"><h4>주의</h4><ul><li>서보 커넥터를 거꾸로 꽂으면 안 움직임</li><li>칸 순서를 바꾸면 <code>hw.py</code>의 <code>BINS</code> 줄도 같이 수정</li></ul></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <div class="head"><span class="num">5</span><div><h2>쿨링팬</h2><p class="sub">LLM을 오래 돌릴 때 칩 과열 방지</p></div></div>
+  <div class="tbl"><table>
+    <thead><tr><th>팬 선</th><th></th><th>보드 40핀</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><span class="sw f5"></span>빨강</td><td class="arrow">→</td><td><span class="k">4번</span> 5V</td></tr>
+      <tr><td class="nw"><span class="sw fg"></span>검정</td><td class="arrow">→</td><td><span class="k">14번</span> GND</td></tr>
+    </tbody>
+  </table></div>
+  <ol class="do">
+    <li>보드 가운데 큰 칩(RK3588) 크기에 맞게 써멀패드를 자르고 보호 필름을 벗겨 붙입니다.</li>
+    <li>그 위에 방열판을 눌러 붙입니다.</li>
+    <li>팬을 방열판 위에 올리고 빨강 → 4번, 검정 → 14번.</li>
+  </ol>
+  <div class="box ok"><h4>확인</h4><ul><li>보드를 켜면 팬이 바로 돔</li><li><code>cat /sys/class/thermal/thermal_zone0/temp</code> 값이 70000(70°C) 아래면 충분</li></ul></div>
+</section>
+
+<!-- 6 함 -->
+<section id="s6">
+  <div class="head"><span class="num g">6</span><div><h2>분리수거함에 설치</h2><p class="sub">같은 구조를 다섯 칸에 반복</p></div></div>
+  <p class="why">뚜껑 뒤쪽 모서리를 경첩(테이프나 힌지)으로 고정하고, 서보 팔이 뚜껑 안쪽을 밀어 올리는 방식이 가장 간단합니다. 부저는 손이 가는 앞쪽에 둬야 소리 나는 칸을 찾기 쉽습니다.</p>
+  <div class="fig">
+  <svg viewBox="0 -30 700 360" role="img" aria-label="칸 단면과 배치">
+    <text x="130" y="-6" class="T">옆에서 본 한 칸</text>
+    <rect x="40" y="140" width="250" height="170" class="bx"/>
+    <rect x="40" y="130" width="250" height="10" fill="var(--line)" stroke="var(--fg)" stroke-width="1"/>
+    <g transform="rotate(-70 40 135)"><rect x="40" y="130" width="160" height="10" fill="color-mix(in srgb,var(--accent) 35%,var(--panel))" stroke="var(--fg)" stroke-width="1.4"/></g>
+    <circle cx="40" cy="135" r="6" fill="var(--fg)"/>
+    <text x="52" y="128" class="S" opacity="0">.</text>
+    <rect x="52" y="150" width="46" height="24" rx="3" fill="#2d5fa8"/>
+    <path d="M75 150 L62 96" stroke="var(--fg)" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="270" cy="160" r="11" fill="#222"/>
+    <text x="110" y="168" class="S">서보 (뒤쪽 벽)</text>
+    <text x="196" y="196" class="S">부저 (앞쪽)</text>
+    <text x="100" y="80" class="S">← 뚜껑 열림 (0° → 95°)</text>
+    <text x="110" y="260" class="S">쓰레기 칸</text>
+    <text x="370" y="-6" class="T">위에서 본 다섯 칸</text>
+    <g id="top"></g>
+    <text x="370" y="270" class="S">위쪽 = 뒤 (서보·경첩) · 아래쪽 = 앞 (부저)</text>
+    <text x="370" y="292" class="S">보드·PCA·건전지는 뒤쪽 상자에 모아 둠</text>
+  </svg>
+  </div>
+  <ol class="do">
+    <li>서보 팔(혼)을 끼우기 전에 <code>hw_test.py</code>를 한 번 돌려 서보를 0°(닫힘)로 맞춥니다.</li>
+    <li>0° 상태에서 팔이 수평으로 누워 있게 혼을 끼웁니다.</li>
+    <li>서보를 칸 뒤쪽 안벽에 양면테이프·글루건·나사로 고정합니다.</li>
+    <li>뚜껑 뒤 모서리를 경첩으로 붙이고, 열렸을 때 팔 끝이 뚜껑 안쪽에 닿는지 봅니다.</li>
+    <li>부저를 칸 앞쪽 위에 붙이고 선을 뒤쪽 상자로 모읍니다.</li>
+  </ol>
+  <div class="pair">
+    <div class="box ok"><h4>확인</h4><ul><li>다섯 칸이 같은 높이로 열림</li><li>소리를 듣고 어느 칸인지 구분됨</li></ul></div>
+    <div class="box warn"><h4>조정</h4><ul><li>덜/많이 열림 → <code>hw.py</code>의 <code>OPEN_DEG</code></li><li>열린 시간 → <code>OPEN_SEC</code> (기본 5초)</li></ul></div>
+  </div>
+</section>
+
+<!-- 7 확인 -->
+<section id="s7">
+  <div class="head"><span class="num g">7</span><div><h2>동작 확인과 문제 해결</h2><p class="sub">보드 터미널에서 순서대로</p></div></div>
+  <h3>① I2C 인식</h3>
+<pre><span class="c"># 40이 보이는 버스 번호를 찾기</span>
+apt install -y i2c-tools
+for b in 0 1 2 3 4 5 6 7 8; do echo "bus $b"; i2cdetect -y $b 2>/dev/null | grep 40; done</pre>
+  <p class="why">어느 버스에서든 <code>40</code>이 나오면 성공입니다. 아무 데도 안 나오면 I2C 오버레이를 켜야 합니다 (<code>ls /boot/dtb/rockchip/overlay/ | grep i2c</code> 결과를 보내 주세요).</p>
+  <h3>② 하드웨어만 테스트</h3>
+<pre>cd ~/recycle && source ~/venv/bin/activate
+I2C_BUS=2 python3 hw_test.py glass   <span class="c"># 한 칸</span>
+I2C_BUS=2 python3 hw_test.py         <span class="c"># 다섯 칸 전부</span></pre>
+  <h3>③ 음성까지 전체</h3>
+<pre>I2C_BUS=2 python3 pipeline.py
+<span class="c"># 부품 없이 흐름만: HW_FAKE=1 python3 pipeline.py</span></pre>
+  <div class="tbl"><table>
+    <thead><tr><th>증상</th><th>먼저 볼 곳</th></tr></thead>
+    <tbody>
+      <tr><td><code>i2cdetect</code>에 40이 안 보임</td><td>SDA·SCL 바뀜, VCC가 1번(3.3V)인지, 6번 GND, I2C 오버레이</td></tr>
+      <tr><td><code>Remote I/O error</code></td><td><code>I2C_BUS</code> 번호가 40이 보인 버스와 같은지</td></tr>
+      <tr><td>서보가 안 움직임</td><td>건전지 스위치 ON, 나사 단자 V+/GND 방향, 커넥터 방향</td></tr>
+      <tr><td>서보가 떨림 · 보드 재부팅</td><td>서보 전원이 건전지인지, 커패시터, 건전지 잔량</td></tr>
+      <tr><td>부저가 안 울림 · 계속 울림</td><td>S선이 맨 위 PWM 핀인지, 부저 VCC가 빵판 5V 줄인지</td></tr>
+      <tr><td>엉뚱한 칸이 열림</td><td>꽂은 채널과 <code>hw.py</code>의 <code>BINS</code> 순서</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</main>
+
+<script>
+(function(){
+  const ns='http://www.w3.org/2000/svg';
+  // 40핀
+  const h=document.getElementById('hdr');
+  if(h){
+    const used={1:'f33',2:'f5',3:'fsda',4:'f5',5:'fscl',6:'fg',9:'fg',14:'fg'};
+    let s='';
+    for(let i=0;i<20;i++){
+      const x=50+i*31;
+      [[2*i+2,80],[2*i+1,130]].forEach(([n,y])=>{
+        const c=used[n]||'off';
+        s+= n===1 ? `<rect x="${x-10}" y="${y-10}" width="20" height="20" rx="2" class="${c}"/>`
+                  : `<circle cx="${x}" cy="${y}" r="${used[n]?10:7}" class="${c}"/>`;
+        if(used[n]) s+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11" fill="#fff">${n}</text>`;
+      });
+    }
+    h.innerHTML=s;
+  }
+  // 빵판 구멍
+  const b=document.getElementById('bb');
+  if(b){let s='';for(let c=0;c<18;c++){const x=60+c*32;for(let r=0;r<5;r++){s+=`<rect x="${x+44}" y="${82+r*13}" width="8" height="8" rx="1.5" fill="var(--muted)" opacity=".55"/>`}}
+    b.innerHTML=s;}
+  // 부저 5
+  const z=document.getElementById('bz');
+  if(z){let s='';['플라스틱','캔','유리','종이','비닐'].forEach((n,i)=>{const x=262+i*82;
+    s+=`<path d="M${x+14} 100 V168" class="w s5" style="stroke-width:3"/><path d="M${x+34} 124 V168" class="w sg" style="stroke-width:3"/>
+        <rect x="${x}" y="168" width="60" height="50" rx="6" fill="#222"/><circle cx="${x+30}" cy="193" r="14" fill="#444"/>
+        <path d="M${x+50} 218 V240" class="w spwm" style="stroke-width:3"/><text x="${x+30}" y="262" text-anchor="middle" class="S">${n}</text>`});
+    z.innerHTML=s;}
+  // 위에서 본 칸
+  const t=document.getElementById('top');
+  if(t){let s='';['플라스틱','캔','유리','종이','비닐'].forEach((n,i)=>{const x=370+i*62;
+    s+=`<rect x="${x}" y="50" width="56" height="190" rx="5" class="bx"/><rect x="${x+8}" y="60" width="40" height="18" rx="3" fill="#2d5fa8"/>
+        <circle cx="${x+28}" cy="222" r="9" fill="#222"/><text x="${x+28}" y="150" text-anchor="middle" class="S">${n}</text>`});
+    t.innerHTML=s;}
+})();
+</script>

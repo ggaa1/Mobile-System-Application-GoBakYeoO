@@ -1,0 +1,17 @@
+{
+ "round": 6,
+ "note": "R6",
+ "train_file": "data/train/train_r6.json",
+ "train_snapshot": "/workspace/data/versions/train_r6.json",
+ "sha1": "211fd2761e",
+ "template": "base",
+ "prompt_text": "Below is the query from the users, please choose the correct function and generate the parameters to call the function. Query: ",
+ "lr": 3e-05,
+ "epochs": 2,
+ "batch": 16,
+ "seed": 42,
+ "eval_path": "data/eval/eval_r6.json",
+ "val_path": "/workspace/data/val/val.json",
+ "eval_acc": 0.9325,
+ "val_acc": 0.970108695652174
+}

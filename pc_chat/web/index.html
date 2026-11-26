@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스마트 분리수거 도우미</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#16202c;--panel:#222e3d;--panel2:#2f3d50;--muted:#aab3bf;--accent:#e8a33d;--text:#fff;--good:#66d19e;--bad:#ff7777}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;word-break:keep-all}.page{max-width:1920px;min-height:100vh;margin:auto;padding:34px clamp(18px,3.8vw,72px);display:flex;flex-direction:column;gap:24px}.header{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.brand{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}.brand h1{font-size:clamp(25px,2.1vw,40px);margin:0;font-weight:900;letter-spacing:-.5px}.subtitle{font-size:clamp(15px,1.25vw,24px);color:var(--muted)}.status{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:999px;padding:10px 20px;color:var(--accent);font-weight:700}.status-dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}.input-panel{background:var(--panel);border:1px solid #344255;border-radius:18px;padding:20px;display:flex;gap:12px}.input-panel input{flex:1;min-width:0;background:#16202c;border:1px solid #46556a;border-radius:12px;color:white;padding:15px 18px;font:inherit;font-size:17px;outline:none}.input-panel input:focus{border-color:var(--accent)}button{border:0;border-radius:12px;background:var(--accent);color:#16202c;font:inherit;font-weight:900;padding:0 24px;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.voice-area{width:100%;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.voice-transcript{flex:1;min-width:220px;min-height:58px;display:flex;align-items:center;background:#16202c;border:1px solid #46556a;border-radius:12px;color:white;padding:14px 18px;font-size:17px;line-height:1.5;overflow-wrap:anywhere}.voice-controls{display:flex;gap:10px}.voice-area button{min-height:58px}.mic-button.listening{background:#ff7777;color:#16202c}.hint{color:var(--muted);font-size:13px;margin:-12px 4px 0}.pipeline{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr) 36px minmax(0,1fr);gap:10px;align-items:stretch}.card{background:var(--panel);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:15px;min-width:0}.card-title{font-size:17px;font-weight:700;color:var(--accent)}.quote{font-size:clamp(19px,2vw,34px);font-weight:700;line-height:1.45;overflow-wrap:anywhere}.mono{font-family:'JetBrains Mono',monospace;font-size:clamp(14px,1.4vw,22px);line-height:1.55;color:#dfe5ec;overflow-wrap:anywhere;white-space:pre-wrap}.pill{background:var(--accent);color:var(--bg);font-size:14px;font-weight:800;border-radius:8px;padding:7px 10px;display:inline-block;align-self:flex-start}.arrow{display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:26px}.section-title{font-size:20px;font-weight:900}.action{font-size:16px;color:#dfe5ec;margin-top:8px}.bins{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.bin{background:var(--panel);color:var(--muted);border:2px solid var(--panel2);border-radius:14px;padding:18px 14px;min-height:108px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}.bin.open{background:var(--accent);color:var(--bg);border-color:var(--accent)}.bin-name{font-size:clamp(17px,1.7vw,26px);font-weight:900}.bin-hz{font-size:14px}.bin-badge{font-size:12px;font-weight:900;background:var(--bg);color:var(--accent);padding:4px 7px;border-radius:5px;align-self:flex-start}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:auto}.metric{background:var(--panel);border-radius:14px;padding:18px 22px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.metric-label{font-size:15px;color:var(--muted)}.metric-value{font-size:clamp(22px,2vw,34px);font-weight:900;white-space:nowrap}.metric-unit{font-size:13px;color:var(--muted);font-weight:500}.notice{font-size:12px;color:var(--muted);line-height:1.6}.error{color:var(--bad)}@media(max-width:950px){.pipeline{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:20px}.bins{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:1fr}.metric{padding:15px 18px}}@media(max-width:560px){.page{padding:20px 14px;gap:16px}.input-panel{padding:12px}.voice-area{align-items:stretch;flex-direction:column}.voice-controls{display:grid;grid-template-columns:1fr 1fr}.voice-area button{padding:14px}.card{padding:18px}.bins{grid-template-columns:repeat(2,minmax(0,1fr))}.status{padding:8px 12px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="header">
+    <div class="brand"><h1>스마트 분리수거 도우미</h1><div class="subtitle">마이크 음성으로 질문하는 분리수거 안내 시스템</div></div>
+    <div class="status"><span class="status-dot" id="statusDot"></span><span id="statusLabel">모델 연결 확인 중</span></div>
+  </header>
+
+  <form class="input-panel" id="chatForm">
+    <div class="voice-area">
+      <div class="voice-transcript" id="voiceTranscript" aria-live="polite">마이크 버튼을 누르고 질문해 주세요.</div>
+      <div class="voice-controls">
+        <button id="micButton" type="button" class="mic-button">🎙 음성으로 질문</button>
+        <button id="sendButton" type="submit" disabled>질문하기</button>
+      </div>
+    </div>
+  </form>
+  <div class="hint" id="voiceHint">마이크 버튼을 누르면 한국어 음성 인식이 시작됩니다. 인식이 끝나면 자동으로 질문을 전송합니다.</div>
+
+  <section class="pipeline" aria-label="처리 과정">
+    <article class="card"><div class="card-title">1&nbsp; 사용자 질문</div><div class="quote" id="queryText">질문을 입력해 주세요.</div></article>
+    <div class="arrow" aria-hidden="true">➜</div>
+    <article class="card"><div class="card-title">2&nbsp; Round 6 모델 출력</div><div class="mono" id="rawOutput">모델 응답이 여기에 표시됩니다.</div><span class="pill" id="functionLabel">대기 중</span></article>
+    <div class="arrow" aria-hidden="true">➜</div>
+    <article class="card"><div class="card-title">3&nbsp; 안내 결과</div><div class="quote" id="answerText">질문을 보내면 안내 결과가 표시됩니다.</div><div class="action" id="actionText">실제 하드웨어 제어는 연결되어 있지 않습니다.</div></article>
+  </section>
+
+  <section>
+    <div class="section-title" style="margin-bottom:12px">분리수거함 상태</div>
+    <div class="bins" id="bins">
+      <div class="bin" data-bin="paper"><div class="bin-name">종이</div><div class="bin-hz">440Hz</div><span class="bin-badge">대기</span></div>
+      <div class="bin" data-bin="plastic"><div class="bin-name">플라스틱</div><div class="bin-hz">523Hz</div><span class="bin-badge">대기</span></div>
+      <div class="bin" data-bin="can"><div class="bin-name">캔</div><div class="bin-hz">659Hz</div><span class="bin-badge">대기</span></div>
+      <div class="bin" data-bin="vinyl"><div class="bin-name">비닐</div><div class="bin-hz">784Hz</div><span class="bin-badge">대기</span></div>
+      <div class="bin" data-bin="glass"><div class="bin-name">유리</div><div class="bin-hz">880Hz</div><span class="bin-badge">대기</span></div>
+    </div>
+  </section>
+
+  <section class="metrics">
+    <div class="metric"><span class="metric-label">모델 응답시간</span><span class="metric-value"><span id="responseMs">—</span> <span class="metric-unit">ms</span></span></div>
+    <div class="metric"><span class="metric-label">TTFT</span><span class="metric-value"><span id="ttftMs">측정 안 함</span></span></div>
+    <div class="metric"><span class="metric-label">초당 토큰</span><span class="metric-value"><span id="tokensPerSecond">측정 안 함</span></span></div>
+  </section>
+  <div class="notice">이 화면은 모델의 분류 결과를 시각화합니다. 실제 수거함 모터 제어, 배출 통계 데이터베이스 연동, 음성 합성은 별도로 구현해야 합니다. 분리배출 기준은 지역 및 품목 상태에 따라 달라질 수 있습니다.</div>
+</main>
+<script>
+const form = document.getElementById('chatForm');
+const button = document.getElementById('sendButton');
+const micButton = document.getElementById('micButton');
+const transcriptBox = document.getElementById('voiceTranscript');
+const voiceHint = document.getElementById('voiceHint');
+const statusLabel = document.getElementById('statusLabel');
+const statusDot = document.getElementById('statusDot');
+const bins = [...document.querySelectorAll('.bin')];
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null;
+let finalTranscript = '';
+let isListening = false;
+let isRequesting = false;
+let shouldAutoSend = false;
+
+function setStatus(text, ok=true) {
+  statusLabel.textContent = text;
+  statusDot.style.background = ok ? '#66d19e' : '#ff7777';
+}
+
+async function checkHealth() {
+  try {
+    const r = await fetch('/api/health');
+    const data = await r.json();
+    setStatus(data.status === 'ok' ? 'Round 6 모델 연결됨' : '모델 준비 중', data.status === 'ok');
+  } catch (_) {
+    setStatus('서버 연결 실패', false);
+  }
+}
+
+function renderBins(openBins=[]) {
+  bins.forEach(bin => {
+    const active = openBins.includes(bin.dataset.bin);
+    bin.classList.toggle('open', active);
+    bin.querySelector('.bin-badge').textContent = active ? '분류 결과' : '대기';
+  });
+}
+
+async function sendQuestion(message) {
+  if (!message || isRequesting) return;
+
+  isRequesting = true;
+  button.disabled = true;
+  micButton.disabled = true;
+  button.textContent = '처리 중…';
+  setStatus('모델 응답 대기 중', true);
+  document.getElementById('queryText').textContent = message;
+  document.getElementById('rawOutput').textContent = 'Round 6 모델이 답변을 생성하고 있습니다…';
+  document.getElementById('answerText').textContent = '응답을 기다리는 중입니다.';
+  document.getElementById('functionLabel').textContent = '처리 중';
+  renderBins([]);
+
+  try {
+    const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({message})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || '요청 처리에 실패했습니다.');
+
+    document.getElementById('rawOutput').textContent = data.raw_output || '(빈 응답)';
+    document.getElementById('functionLabel').textContent = data.function_label || data.function || '확인 필요';
+    document.getElementById('answerText').textContent = data.answer || '응답이 없습니다.';
+    document.getElementById('actionText').textContent = data.action || '';
+    document.getElementById('responseMs').textContent = data.response_ms ?? '—';
+    document.getElementById('ttftMs').textContent = data.ttft_ms == null ? '측정 안 함' : `${data.ttft_ms} ms`;
+    document.getElementById('tokensPerSecond').textContent = data.tokens_per_second == null ? '측정 안 함' : data.tokens_per_second;
+    renderBins(data.open_bins || []);
+    setStatus('처리 완료', true);
+  } catch (error) {
+    document.getElementById('rawOutput').textContent = String(error.message || error);
+    document.getElementById('answerText').textContent = '요청을 처리하지 못했습니다. 서버 터미널의 오류를 확인해 주세요.';
+    document.getElementById('functionLabel').textContent = '오류';
+    document.getElementById('actionText').textContent = '서버 또는 모델 로딩 상태를 확인해 주세요.';
+    setStatus('요청 실패', false);
+  } finally {
+    isRequesting = false;
+    button.disabled = true;
+    micButton.disabled = false;
+    button.textContent = '질문하기';
+  }
+}
+
+function startVoiceInput() {
+  if (!SpeechRecognition) {
+    voiceHint.textContent = '이 브라우저는 음성 인식을 지원하지 않습니다. 최신 Chrome 또는 Edge에서 실행해 주세요.';
+    voiceHint.classList.add('error');
+    return;
+  }
+  if (isListening || isRequesting) return;
+
+  recognition = new SpeechRecognition();
+  recognition.lang = 'ko-KR';
+  recognition.continuous = false;
+  recognition.interimResults = true;
+  recognition.maxAlternatives = 1;
+  finalTranscript = '';
+  shouldAutoSend = true;
+  isListening = true;
+
+  transcriptBox.textContent = '말씀해 주세요…';
+  voiceHint.textContent = '듣고 있습니다. 질문을 마치면 자동으로 전송합니다.';
+  voiceHint.classList.remove('error');
+  micButton.textContent = '■ 음성 인식 중지';
+  micButton.classList.add('listening');
+  setStatus('마이크 음성 인식 중', true);
+
+  recognition.onresult = (event) => {
+    let interim = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const text = event.results[i][0].transcript;
+      if (event.results[i].isFinal) finalTranscript += text;
+      else interim += text;
+    }
+    const displayText = (finalTranscript + interim).trim();
+    transcriptBox.textContent = displayText || '말씀해 주세요…';
+    button.disabled = !finalTranscript.trim() && !interim.trim();
+  };
+
+  recognition.onerror = (event) => {
+    shouldAutoSend = false;
+    const messages = {
+      'not-allowed': '마이크 권한이 차단되어 있습니다. 주소창 왼쪽의 사이트 설정에서 마이크를 허용해 주세요.',
+      'no-speech': '음성이 감지되지 않았습니다. 마이크를 확인하고 다시 시도해 주세요.',
+      'audio-capture': '마이크를 찾을 수 없습니다. 노트북 마이크 연결과 Windows 입력 장치를 확인해 주세요.',
+      'network': '브라우저 음성 인식 서비스 연결에 실패했습니다. 인터넷 연결을 확인해 주세요.'
+    };
+    voiceHint.textContent = messages[event.error] || `음성 인식 오류: ${event.error}`;
+    voiceHint.classList.add('error');
+  };
+
+  recognition.onend = () => {
+    isListening = false;
+    micButton.classList.remove('listening');
+    micButton.textContent = '🎙 다시 말하기';
+    const message = finalTranscript.trim();
+    if (shouldAutoSend && message) {
+      transcriptBox.textContent = message;
+      voiceHint.textContent = '음성 인식 완료. 모델에 질문을 전송합니다.';
+      button.disabled = true;
+      sendQuestion(message);
+    } else if (!message && shouldAutoSend) {
+      voiceHint.textContent = '인식된 음성이 없습니다. 마이크 버튼을 눌러 다시 시도해 주세요.';
+      button.disabled = true;
+    }
+    shouldAutoSend = false;
+  };
+
+  recognition.start();
+}
+
+micButton.addEventListener('click', () => {
+  if (isListening && recognition) {
+    shouldAutoSend = true;
+    recognition.stop();
+  } else {
+    startVoiceInput();
+  }
+});
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (isListening && recognition) {
+    shouldAutoSend = true;
+    recognition.stop();
+    return;
+  }
+  if (finalTranscript.trim()) sendQuestion(finalTranscript.trim());
+});
+
+checkHealth();
+setInterval(checkHealth, 15000);
+</script>
+</body>
+</html>

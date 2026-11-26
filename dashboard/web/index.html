@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스마트 분리수거 도우미</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#16202c;--panel:#222e3d;--panel2:#2f3d50;--muted:#aab3bf;--accent:#e8a33d;--text:#fff;--good:#66d19e;--bad:#ff7777}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;word-break:keep-all}.page{max-width:1920px;min-height:100vh;margin:auto;padding:34px clamp(18px,3.8vw,72px);display:flex;flex-direction:column;gap:24px}.header{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.brand{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}.brand h1{font-size:clamp(25px,2.1vw,40px);margin:0;font-weight:900;letter-spacing:-.5px}.subtitle{font-size:clamp(15px,1.25vw,24px);color:var(--muted)}.status{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:999px;padding:10px 20px;color:var(--accent);font-weight:700}.status-dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}.input-panel{background:var(--panel);border:1px solid #344255;border-radius:18px;padding:20px;display:flex;gap:12px}.input-panel input{flex:1;min-width:0;background:#16202c;border:1px solid #46556a;border-radius:12px;color:white;padding:15px 18px;font:inherit;font-size:17px;outline:none}.input-panel input:focus{border-color:var(--accent)}button{border:0;border-radius:12px;background:var(--accent);color:#16202c;font:inherit;font-weight:900;padding:0 24px;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.voice-area{width:100%;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.voice-transcript{flex:1;min-width:220px;min-height:58px;display:flex;align-items:center;background:#16202c;border:1px solid #46556a;border-radius:12px;color:white;padding:14px 18px;font-size:17px;line-height:1.5;overflow-wrap:anywhere}.voice-controls{display:flex;gap:10px}.voice-area button{min-height:58px}.mic-button.listening{background:#ff7777;color:#16202c}.hint{color:var(--muted);font-size:13px;margin:-12px 4px 0}.pipeline{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr) 36px minmax(0,1fr);gap:10px;align-items:stretch}.card{background:var(--panel);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:15px;min-width:0}.card-title{font-size:17px;font-weight:700;color:var(--accent)}.quote{font-size:clamp(19px,2vw,34px);font-weight:700;line-height:1.45;overflow-wrap:anywhere}.mono{font-family:'JetBrains Mono',monospace;font-size:clamp(14px,1.4vw,22px);line-height:1.55;color:#dfe5ec;overflow-wrap:anywhere;white-space:pre-wrap}.pill{background:var(--accent);color:var(--bg);font-size:14px;font-weight:800;border-radius:8px;padding:7px 10px;display:inline-block;align-self:flex-start}.arrow{display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:26px}.section-title{font-size:20px;font-weight:900}.action{font-size:16px;color:#dfe5ec;margin-top:8px}.bins{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.bin{background:var(--panel);color:var(--muted);border:2px solid var(--panel2);border-radius:14px;padding:18px 14px;min-height:108px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}.bin.open{background:var(--accent);color:var(--bg);border-color:var(--accent)}.bin-name{font-size:clamp(17px,1.7vw,26px);font-weight:900}.bin-hz{font-size:14px}.bin-badge{font-size:12px;font-weight:900;background:var(--bg);color:var(--accent);padding:4px 7px;border-radius:5px;align-self:flex-start}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:auto}.metric{background:var(--panel);border-radius:14px;padding:18px 22px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.metric-label{font-size:15px;color:var(--muted)}.metric-value{font-size:clamp(22px,2vw,34px);font-weight:900;white-space:nowrap}.metric-unit{font-size:13px;color:var(--muted);font-weight:500}.notice{font-size:12px;color:var(--muted);line-height:1.6}.error{color:var(--bad)}.live-panel{gap:10px}.live-message{font-size:clamp(16px,1.5vw,22px);font-weight:700;line-height:1.5}@media(max-width:950px){.pipeline{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:20px}.bins{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:1fr}.metric{padding:15px 18px}}@media(max-width:560px){.page{padding:20px 14px;gap:16px}.input-panel{padding:12px}.voice-area{align-items:stretch;flex-direction:column}.voice-controls{display:grid;grid-template-columns:1fr 1fr}.voice-area button{padding:14px}.card{padding:18px}.bins{grid-template-columns:repeat(2,minmax(0,1fr))}.status{padding:8px 12px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="header">
+    <div class="brand"><h1>스마트 분리수거 도우미</h1><div class="subtitle">마이크 음성으로 질문하는 분리수거 안내 시스템</div></div>
+    <div class="status"><span class="status-dot" id="statusDot"></span><span id="statusLabel">모델 연결 확인 중</span></div>
+  </header>
+
+  <section class="card live-panel" aria-live="polite">
+    <div class="card-title">Orange Pi 음성 처리 상태</div>
+    <div class="live-message" id="liveMessage">Orange Pi의 음성 입력을 기다리고 있습니다.</div>
+    <div class="notice">마이크 입력과 음성 처리는 Orange Pi에서 수행되며, 이 화면에는 처리 결과가 실시간으로 표시됩니다.</div>
+  </section>
+
+  <section class="pipeline" aria-label="처리 과정">
+    <article class="card"><div class="card-title">1&nbsp; 사용자 질문</div><div class="quote" id="queryText">질문을 입력해 주세요.</div></article>
+    <div class="arrow" aria-hidden="true">➜</div>
+    <article class="card"><div class="card-title">2&nbsp; Round 6 모델 출력</div><div class="mono" id="rawOutput">모델 응답이 여기에 표시됩니다.</div><span class="pill" id="functionLabel">대기 중</span></article>
+    <div class="arrow" aria-hidden="true">➜</div>
+    <article class="card"><div class="card-title">3&nbsp; 안내 결과</div><div class="quote" id="answerText">질문을 보내면 안내 결과가 표시됩니다.</div><div class="action" id="actionText">실제 하드웨어 제어는 연결되어 있지 않습니다.</div></article>
+  </section>
+
+  <section>
+    <div class="section-title" style="margin-bottom:12px">분리수거함 상태</div>
+    <div class="bins" id="bins">
+      <div class="bin" data-bin="paper"><div class="bin-name">종이</div><div class="bin-hz">440Hz</div><span class="bin-badge">대기</span></div>
+      <div class="bin" data-bin="plastic"><div class="bin-name">플라스틱</div><div class="bin-hz">523Hz</div><span class="bin-badge">대기</span></div>
+      <div class="bin" data-bin="can"><div class="bin-name">캔</div><div class="bin-hz">659Hz</div><span class="bin-badge">대기</span></div>
+      <div class="bin" data-bin="vinyl"><div class="bin-name">비닐</div><div class="bin-hz">784Hz</div><span class="bin-badge">대기</span></div>
+      <div class="bin" data-bin="glass"><div class="bin-name">유리</div><div class="bin-hz">880Hz</div><span class="bin-badge">대기</span></div>
+    </div>
+  </section>
+
+  <section class="metrics">
+    <div class="metric"><span class="metric-label">STT 처리시간</span><span class="metric-value"><span id="sttMs">—</span> <span class="metric-unit">ms</span></span></div>
+    <div class="metric"><span class="metric-label">LLM 응답시간</span><span class="metric-value"><span id="responseMs">—</span> <span class="metric-unit">ms</span></span></div>
+    <div class="metric"><span class="metric-label">전체 처리시간</span><span class="metric-value"><span id="totalMs">—</span> <span class="metric-unit">ms</span></span></div>
+  </section>
+  <div class="notice">음성 인식(STT), RKLLM 추론, 음성 합성(TTS)은 Orange Pi에서 수행합니다. 이 웹 화면은 Orange Pi가 전송한 질문, 모델 출력, 안내 결과 및 처리 시간을 표시합니다. 실제 수거함 동작 표시는 Orange Pi에서 전달된 상태를 기준으로 합니다.</div>
+</main>
+<script>
+const statusLabel = document.getElementById('statusLabel');
+const statusDot = document.getElementById('statusDot');
+const bins = [...document.querySelectorAll('.bin')];
+const liveMessage = document.getElementById('liveMessage');
+
+let socket = null;
+let reconnectTimer = null;
+
+function setStatus(text, ok = true) {
+  statusLabel.textContent = text;
+  statusDot.style.background = ok ? '#66d19e' : '#ff7777';
+}
+
+function renderBins(openBins = []) {
+  const activeBins = Array.isArray(openBins) ? openBins : [];
+  bins.forEach(bin => {
+    const active = activeBins.includes(bin.dataset.bin);
+    bin.classList.toggle('open', active);
+    bin.querySelector('.bin-badge').textContent = active ? '분류 결과' : '대기';
+  });
+}
+
+function toMilliseconds(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const number = Number(value);
+  if (!Number.isFinite(number)) return null;
+  // Orange Pi terminal examples report seconds (e.g. 0.45); API examples may send ms.
+  return number > 0 && number < 30 ? Math.round(number * 1000) : Math.round(number);
+}
+
+function setMetric(id, value) {
+  document.getElementById(id).textContent = value == null ? '—' : value;
+}
+
+function renderResult(data) {
+  // Accept either the agreed API field names or the earlier terminal-style names.
+  const question = data.question ?? data.stt_text ?? data.transcript;
+  const rawOutput = data.raw_output ?? data.llm_output ?? data.output;
+  const answer = data.answer ?? data.guidance ?? data.result_text;
+  const action = data.action ?? data.action_text ?? data.operation;
+  const sttMs = toMilliseconds(data.stt_ms ?? data.stt_time);
+  const llmMs = toMilliseconds(data.response_ms ?? data.llm_ms ?? data.llm_time);
+  let totalMs = toMilliseconds(data.total_ms ?? data.total_time);
+  if (totalMs == null && sttMs != null && llmMs != null) totalMs = sttMs + llmMs;
+
+  if (question !== undefined) {
+    document.getElementById('queryText').textContent = question || '인식된 질문이 없습니다.';
+  }
+  if (rawOutput !== undefined) {
+    document.getElementById('rawOutput').textContent = rawOutput || '(빈 응답)';
+  }
+  if (data.function_label !== undefined || data.function !== undefined || data.material !== undefined) {
+    document.getElementById('functionLabel').textContent =
+      data.function_label ?? data.function ?? data.material ?? '분류 완료';
+  }
+  if (answer !== undefined) {
+    document.getElementById('answerText').textContent = answer || '안내 결과가 없습니다.';
+  }
+  if (action !== undefined) {
+    const speaker = data.speaker_status;
+    document.getElementById('actionText').textContent =
+      action + (speaker ? ` · 스피커: ${speaker}` : '');
+  } else if (data.speaker_status !== undefined) {
+    document.getElementById('actionText').textContent = `스피커 상태: ${data.speaker_status}`;
+  }
+
+  setMetric('sttMs', sttMs);
+  setMetric('responseMs', llmMs);
+  setMetric('totalMs', totalMs);
+
+  if (Array.isArray(data.open_bins)) {
+    renderBins(data.open_bins);
+  } else if (data.material || data.function_label) {
+    const material = String(data.material ?? data.function_label).toLowerCase();
+    const aliases = { '종이': 'paper', '플라스틱': 'plastic', '캔': 'can', '비닐': 'vinyl', '유리': 'glass' };
+    const bin = aliases[material] ?? material;
+    renderBins(['paper', 'plastic', 'can', 'vinyl', 'glass'].includes(bin) ? [bin] : []);
+  }
+
+  const eventType = data.type ?? 'completed';
+  if (eventType === 'processing' || eventType === 'started') {
+    liveMessage.textContent = data.message ?? 'Orange Pi에서 음성 질문을 처리하고 있습니다.';
+    setStatus('처리 중', true);
+  } else {
+    liveMessage.textContent = 'Orange Pi에서 처리 결과를 수신했습니다.';
+    setStatus('처리 결과 수신', true);
+  }
+}
+
+async function checkHealth() {
+  try {
+    const response = await fetch('/api/health', { cache: 'no-store' });
+    if (!response.ok) throw new Error('서버 응답 오류');
+    const data = await response.json();
+    if (!socket || socket.readyState !== WebSocket.OPEN) {
+      setStatus(data.status === 'ok' ? '웹 서버 연결됨 · Orange Pi 대기' : '서버 준비 중', data.status === 'ok');
+    }
+  } catch (_) {
+    setStatus('웹 서버 연결 실패', false);
+  }
+}
+
+function connectWebSocket() {
+  if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) return;
+
+  const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  socket = new WebSocket(`${protocol}//${location.host}/ws`);
+
+  socket.onopen = () => {
+    clearTimeout(reconnectTimer);
+    setStatus('웹 서버 연결됨 · 데이터 수신 대기', true);
+    liveMessage.textContent = 'Orange Pi의 음성 입력을 기다리고 있습니다.';
+  };
+
+  socket.onmessage = event => {
+    try {
+      const data = JSON.parse(event.data);
+      renderResult(data);
+    } catch (_) {
+      liveMessage.textContent = '수신한 데이터를 해석하지 못했습니다.';
+      setStatus('데이터 형식 오류', false);
+    }
+  };
+
+  socket.onerror = () => {
+    setStatus('실시간 연결 오류', false);
+  };
+
+  socket.onclose = () => {
+    setStatus('실시간 연결 끊김 · 재연결 중', false);
+    reconnectTimer = setTimeout(connectWebSocket, 2500);
+  };
+}
+
+async function loadLastState() {
+  try {
+    const response = await fetch('/api/state', { cache: 'no-store' });
+    if (!response.ok) return;
+    const data = await response.json();
+    const result = data.data ?? data.state ?? data;
+    if (result && (result.question !== undefined || result.raw_output !== undefined || result.answer !== undefined)) {
+      renderResult(result);
+    }
+  } catch (_) {
+    // The WebSocket remains the primary live update channel.
+  }
+}
+
+checkHealth();
+loadLastState();
+connectWebSocket();
+setInterval(checkHealth, 15000);
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# 모델 (용량이 커서 따로 받음)
+*.rkllm
+*.safetensors
+*.bin
+*.onnx
+sherpa-onnx-*/
+vits-*/
+round6/
+
+# 빌드 결과
+board/llm_server
+eval/eval_board
+*.o
+
+# 실행 기록·임시
+dump_log.jsonl
+eval_result.tsv
+*.wav
+__pycache__/
+.venv/
+venv/
+.env

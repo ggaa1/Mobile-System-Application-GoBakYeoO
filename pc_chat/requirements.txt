@@ -1,0 +1,5 @@
+fastapi
+uvicorn[standard]
+transformers==4.55.2
+accelerate
+safetensors
